@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Pro HTML Video Editor</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="logo">Pro HTML Video Editor</div>
+      <div class="topbar-actions">
+        <label class="btn primary" for="videoFile">Load MP4</label>
+        <input id="videoFile" type="file" accept="video/mp4" hidden />
+        <button id="exportBtn" class="btn success" disabled>Export</button>
+      </div>
+    </header>
+
+    <div class="layout-main">
+      <aside class="sidebar">
+        <div class="panel">
+          <h3>Properties</h3>
+          <p id="videoMeta" class="meta">No file loaded.</p>
+        </div>
+
+        <div class="panel">
+          <h3>Crop</h3>
+          <div class="grid-2">
+            <div class="input-group"><label>X</label><input id="cropX" type="number" min="0" value="0" /></div>
+            <div class="input-group"><label>Y</label><input id="cropY" type="number" min="0" value="0" /></div>
+            <div class="input-group"><label>W</label><input id="cropW" type="number" min="1" value="0" /></div>
+            <div class="input-group"><label>H</label><input id="cropH" type="number" min="1" value="0" /></div>
+          </div>
+        </div>
+
+        <div class="panel">
+          <h3>Audio</h3>
+          <div class="input-group checkbox">
+            <input id="muteAudio" type="checkbox" />
+            <label for="muteAudio">Mute audio</label>
+          </div>
+          <div class="input-group">
+            <label>Volume: <span id="audioVolumeLabel">1.00x</span></label>
+            <input id="audioVolume" type="range" min="0" max="2" value="1" step="0.01" />
+          </div>
+        </div>
+
+        <div class="panel">
+          <h3>Export Settings</h3>
+          <div class="input-group">
+            <label>Quality Profile</label>
+            <select id="qualityProfile">
+              <option value="fast">Fast (smallest size)</option>
+              <option value="balanced" selected>Balanced (recommended)</option>
+              <option value="high">High quality</option>
+            </select>
+          </div>
+        </div>
+        
+        <div class="panel" id="exportPanel" hidden>
+          <h3>Export Progress</h3>
+          <progress id="progress" value="0" max="100"></progress>
+          <p id="status" class="meta">Idle</p>
+          <a id="downloadLink" download="edited.mp4" class="btn" hidden>Download MP4</a>
+        </div>
+      </aside>
+
+      <main class="preview-container">
+        <div id="previewWrap" class="preview-wrap">
+          <video id="preview" playsinline></video>
+          <div id="cropOverlay" class="crop-overlay" hidden>
+            <div id="cropBox" class="crop-box" title="Drag to move crop area">
+              <span class="handle nw" data-handle="nw"></span>
+              <span class="handle ne" data-handle="ne"></span>
+              <span class="handle sw" data-handle="sw"></span>
+              <span class="handle se" data-handle="se"></span>
+            </div>
+          </div>
+        </div>
+        <div class="player-controls">
+          <button id="playPauseBtn" class="btn icon-btn">▶</button>
+          <span id="timeDisplay">00:00.00 / 00:00.00</span>
+        </div>
+      </main>
+    </div>
+
+    <footer class="timeline-container">
+      <div class="timeline-header">
+        <h3>Timeline</h3>
+        <div class="trim-inputs">
+          <label>Start: <input id="trimStart" type="number" min="0" step="0.1" value="0" class="small-input"/></label>
+          <label>End: <input id="trimEnd" type="number" min="0" step="0.1" value="0" class="small-input"/></label>
+        </div>
+      </div>
+      <div class="timeline-track">
+        <div class="timeline-range-wrap">
+          <input id="trimStartRange" type="range" min="0" max="0" step="0.01" value="0" class="range-thumb start-thumb" />
+          <input id="trimEndRange" type="range" min="0" max="0" step="0.01" value="0" class="range-thumb end-thumb" />
+          <div id="trimHighlight" class="trim-highlight"></div>
+          <div id="playhead" class="playhead"></div>
+        </div>
+      </div>
+    </footer>
+
+    <script type="module" src="js/main.js"></script>
+  </body>
+</html>
