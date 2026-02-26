@@ -385,3 +385,25 @@ downloadFramesZipBtn.addEventListener('click', async () => {
     downloadFramesZipBtn.disabled = extractedFrames.length === 0;
   }
 });
+
+// Fetch and display GitHub star count
+async function updateGitHubStars() {
+  const starCountEl = $('starCount');
+  if (!starCountEl) return;
+
+  try {
+    const response = await fetch('https://api.github.com/repos/VansonLeung/html-video-editor');
+    if (!response.ok) {
+      throw new Error(`HTTP ${response.status}`);
+    }
+    const data = await response.json();
+    const starCount = data.stargazers_count || 0;
+    starCountEl.textContent = starCount.toLocaleString();
+  } catch (error) {
+    console.warn('Failed to fetch GitHub star count:', error);
+    starCountEl.textContent = '0';
+  }
+}
+
+// Initialize GitHub star count on page load
+updateGitHubStars();
